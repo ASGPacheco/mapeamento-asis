@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist — Mapeamento AS-IS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --paper: #faf8f3;
+    --ink: #1a1a18;
+    --ink2: #3d3d38;
+    --muted: #8a8880;
+    --border: #d8d4c8;
+    --border2: #c8c4b8;
+    --accent: #c8440a;
+    --accent2: #1a6b3c;
+    --accent3: #1a4a8a;
+    --yellow: #e8b84a;
+    --mono: 'DM Mono', monospace;
+    --col: 860px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .doc-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 48px 40px 40px;
+    max-width: var(--col);
+    margin: 0 auto 0;
+  }
+
+  .doc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .doc-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #8a8880;
+    text-transform: uppercase;
+    border: 1px solid #3a3a38;
+    padding: 5px 12px;
+  }
+
+  .doc-version {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #8a8880;
+    letter-spacing: 0.1em;
+  }
+
+  .doc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--bg);
+    margin-bottom: 6px;
+  }
+
+  .doc-title span { color: var(--accent); }
+
+  .doc-subtitle {
+    font-size: 15px;
+    color: #8a8880;
+    font-weight: 300;
+    margin-top: 16px;
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  .doc-scope {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #3a3a38;
+    border: 1px solid #3a3a38;
+    margin-top: 32px;
+  }
+
+  .scope-item {
+    background: #222220;
+    padding: 14px 18px;
+  }
+
+  .scope-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: #8a8880;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .scope-value {
+    font-size: 13px;
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  /* HOW TO USE */
+  .how-to {
+    max-width: var(--col);
+    margin: 0 auto;
+    background: #fff8e8;
+    border-left: 3px solid var(--yellow);
+    padding: 16px 24px;
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  .how-to strong { color: var(--ink); }
+
+  /* SECTION */
+  .section {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 0 0 8px;
+  }
+
+  .section-label {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    color: var(--bg);
+  }
+
+  .section-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #8a8880;
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 28px 40px;
+  }
+
+  /* FIELDS */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 32px;
+    margin-bottom: 20px;
+  }
+
+  .field-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field-grid.full { grid-template-columns: 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  .field-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .field-input {
+    border: none;
+    border-bottom: 1.5px solid var(--border2);
+    background: transparent;
+    padding: 6px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .field-input:focus { border-bottom-color: var(--accent); }
+
+  textarea.field-input {
+    border: 1.5px solid var(--border2);
+    padding: 8px 10px;
+    resize: vertical;
+    min-height: 60px;
+    border-radius: 0;
+  }
+
+  textarea.field-input:focus { border-color: var(--accent); }
+
+  /* RATING */
+  .rating-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .rating-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink2);
+    padding: 4px 10px;
+    border: 1px solid var(--border2);
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .rating-option input[type="radio"] { display: none; }
+
+  .rating-option:has(input:checked) {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .rating-option.red:has(input:checked) { background: var(--accent); border-color: var(--accent); }
+  .rating-option.green:has(input:checked) { background: var(--accent2); border-color: var(--accent2); }
+  .rating-option.blue:has(input:checked) { background: var(--accent3); border-color: var(--accent3); }
+  .rating-option.yellow:has(input:checked) { background: #b8840a; border-color: #b8840a; }
+
+  /* AUTOMATION BLOCK */
+  .auto-block {
+    background: #f0f4ff;
+    border: 1px solid #c8d4f0;
+    border-left: 3px solid var(--accent3);
+    padding: 16px 20px;
+    margin-top: 20px;
+  }
+
+  .auto-block-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .auto-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .auto-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+
+  .auto-check input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--accent3);
+    width: 14px;
+    height: 14px;
+  }
+
+  /* TIME ESTIMATE */
+  .time-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .time-opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--border2);
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .time-opt input { display: none; }
+  .time-opt:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* PAIN POINTS */
+  .pain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .pain-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pain-item input[type="text"] {
+    flex: 1;
+    border: none;
+    border-bottom: 1.5px solid var(--border2);
+    background: transparent;
+    padding: 5px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .pain-item input:focus { border-bottom-color: var(--accent); }
+
+  .pain-severity {
+    display: flex;
+    gap: 4px;
+  }
+
+  .sev {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    font-family: var(--mono);
+    transition: all 0.15s;
+  }
+
+  .sev:hover { background: var(--ink); color: var(--bg); }
+
+  /* DIVIDER */
+  .divider {
+    max-width: var(--col);
+    margin: 24px auto;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SUMMARY SECTION */
+  .summary-card {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 28px 40px;
+    max-width: var(--col);
+    margin: 0 auto;
+  }
+
+  .summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    color: var(--yellow);
+    margin-bottom: 20px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: #3a3a38;
+    border: 1px solid #3a3a38;
+    margin-bottom: 20px;
+  }
+
+  .summary-cell {
+    background: #222220;
+    padding: 16px 18px;
+  }
+
+  .summary-cell-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #8a8880;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .summary-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #3a3a38;
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    padding: 4px 0;
+  }
+
+  .summary-input:focus { border-bottom-color: var(--yellow); }
+
+  /* FOOTER */
+  .doc-footer {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .footer-txt {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* PRINT */
+  @media print {
+    .how-to { display: none; }
+    .save-bar { display: none; }
+    .action-bar { display: none; }
+    .field-input, .summary-input { border-bottom: 1px solid #ccc; }
+    textarea.field-input { border: 1px solid #ccc; }
+  }
+
+  /* SAVE BAR */
+  .save-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    max-width: 100%;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #2a2a28;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .save-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .save-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #555;
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+
+  .save-dot.saved { background: var(--accent2); }
+  .save-dot.saving { background: var(--yellow); animation: pulse 0.8s infinite; }
+
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+  .save-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #8a8880;
+    text-transform: uppercase;
+  }
+
+  .save-progress {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 0.08em;
+  }
+
+  .save-bar-right {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border: 1px solid #3a3a38;
+    background: transparent;
+    color: #8a8880;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn:hover { background: #2a2a28; color: var(--bg); border-color: #555; }
+
+  .btn.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .btn.primary:hover { background: #a83508; border-color: #a83508; }
+
+  .btn.danger:hover { background: #8a0000; color: white; border-color: #8a0000; }
+
+  /* ACTION BAR */
+  .action-bar {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #f0ece4;
+    border-top: 1px solid var(--border);
+  }
+
+  .action-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  .btn-light {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border: 1px solid var(--border2);
+    background: white;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-light:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .btn-light.export { border-color: var(--accent3); color: var(--accent3); }
+  .btn-light.export:hover { background: var(--accent3); color: white; }
+
+  .btn-light.reset { border-color: var(--accent); color: var(--accent); }
+  .btn-light.reset:hover { background: var(--accent); color: white; }
+
+  @media (max-width: 640px) {
+    .save-bar { padding: 10px 16px; }
+    .save-progress { display: none; }
+    .action-bar { padding: 16px 20px; }
+  }
+
+  @media (max-width: 640px) {
+    .doc-header { padding: 32px 20px; }
+    .doc-title { font-size: 44px; }
+    .section-label { padding: 10px 20px; }
+    .card { padding: 20px 20px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .field-grid.three { grid-template-columns: 1fr; }
+    .auto-checks { grid-template-columns: 1fr; }
+    .time-row { grid-template-columns: 1fr 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .doc-scope { grid-template-columns: 1fr; }
+    .doc-footer { flex-direction: column; gap: 8px; }
+    .summary-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <div class="save-bar-left">
+    <div class="save-dot" id="saveDot"></div>
+    <div class="save-status" id="saveStatus">A aguardar preenchimento</div>
+    <div class="save-progress" id="saveProgress"></div>
+  </div>
+  <div class="save-bar-right">
+    <button class="btn" onclick="exportTXT()">⬇ Exportar TXT</button>
+    <button class="btn danger" onclick="confirmReset()">↺ Limpar tudo</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="doc-meta">
+    <div class="doc-tag">Almovi · Workshop Operations</div>
+    <div class="doc-version">v1.0 · Maio 2026</div>
+  </div>
+  <div class="doc-title">MAPEAMENTO<br><span>AS-IS</span></div>
+  <p class="doc-subtitle">Recolha de informação do processo actual — do primeiro contacto do cliente ao fecho do serviço.</p>
+  <div class="doc-scope">
+    <div class="scope-item">
+      <div class="scope-label">Início do processo</div>
+      <div class="scope-value">Cliente identifica necessidade / problema</div>
+    </div>
+    <div class="scope-item">
+      <div class="scope-label">Fim do processo</div>
+      <div class="scope-value">Serviço concluído, documentado e cliente notificado</div>
+    </div>
+    <div class="scope-item">
+      <div class="scope-label">Sessão realizada por</div>
+      <div class="scope-value"><input class="summary-input" placeholder="Nome / cargo" style="font-size:13px"></div>
+    </div>
+    <div class="scope-item">
+      <div class="scope-label">Data</div>
+      <div class="scope-value"><input class="summary-input" placeholder="dd/mm/aaaa" style="font-size:13px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="how-to">
+  <strong>Objectivo desta sessão:</strong> Mapear como o processo funciona hoje — o que corre bem e o que não corre. Não há respostas certas ou erradas, não é uma auditoria. Quanto mais honesto o diagnóstico, melhores as melhorias que vamos conseguir implementar. Para cada fase: quem faz, com que ferramenta, quanto tempo demora e onde falha. <strong>As respostas são guardadas automaticamente no browser.</strong>
+</div>
+
+<!-- FASE 1 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-title">Receção do Pedido do Cliente</div>
+    </div>
+    <div class="section-sub">PRIMEIRO CONTACTO → REGISTO</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Quem recebe o pedido</div>
+        <input class="field-input" placeholder="Ex: gestor de obra, receção, técnico...">
+      </div>
+      <div class="field">
+        <div class="field-label">Como chega o pedido (canal)</div>
+        <input class="field-input" placeholder="Ex: telefone, email, WhatsApp, plataforma...">
+      </div>
+      <div class="field">
+        <div class="field-label">Onde é registado</div>
+        <input class="field-input" placeholder="Ex: sistema, Excel, papel, não é registado...">
+      </div>
+      <div class="field">
+        <div class="field-label">Quem pode receber além do principal</div>
+        <input class="field-input" placeholder="Ex: qualquer pessoa, só o gestor...">
+      </div>
+    </div>
+    <div class="field field-grid full">
+      <div class="field-label">Informação recolhida neste passo</div>
+      <textarea class="field-input" placeholder="Ex: nome do cliente, tipo de máquina, descrição do problema, urgência..."></textarea>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Tempo médio deste passo</div>
+      <div class="time-row">
+        <label class="time-opt"><input type="radio" name="t1" value="1"> &lt; 5 min</label>
+        <label class="time-opt"><input type="radio" name="t1" value="2"> 5–15 min</label>
+        <label class="time-opt"><input type="radio" name="t1" value="3"> 15–30 min</label>
+        <label class="time-opt"><input type="radio" name="t1" value="4"> &gt; 30 min</label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Principais problemas / falhas neste passo</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: pedidos chegam sem informação suficiente"></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: não há registo sistemático..."></div>
+        <div class="pain-item"><input type="text" placeholder="Outro..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 2 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-title">Qualificação do Pedido</div>
+    </div>
+    <div class="section-sub">REGISTO → DECISÃO DE AVANÇAR</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Quem qualifica</div>
+        <input class="field-input" placeholder="Ex: gestor de obra...">
+      </div>
+      <div class="field">
+        <div class="field-label">Ferramenta usada</div>
+        <input class="field-input" placeholder="Ex: sistema, telefone, consulta manual...">
+      </div>
+    </div>
+
+    <div class="auto-block">
+      <div class="auto-block-title">🤖 Verificações feitas neste passo — assinala as que existem hoje</div>
+      <div class="auto-checks">
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Tipo de trabalho identificado (assistência, diagnóstico, reforma, inspeção)</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Crédito do cliente verificado — cliente está autorizado a avançar</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Técnico disponível e com perfil para este tipo de serviço verificado</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Histórico do cliente / máquina consultado</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Urgência / prioridade definida</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Equipamento identificado no sistema (máquina + cliente)</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Inspeção prévia necessária ou já existe diagnóstico</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Peças necessárias identificadas / disponibilidade verificada</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <div class="field-label">Das verificações acima, quais são feitas manualmente hoje (sem sistema)</div>
+      <textarea class="field-input" placeholder="Ex: crédito do cliente é verificado por email com o administrativo, demora 1 dia..."></textarea>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Tempo médio deste passo</div>
+      <div class="time-row">
+        <label class="time-opt"><input type="radio" name="t2" value="1"> &lt; 30 min</label>
+        <label class="time-opt"><input type="radio" name="t2" value="2"> 30 min–2h</label>
+        <label class="time-opt"><input type="radio" name="t2" value="3"> Meio dia</label>
+        <label class="time-opt"><input type="radio" name="t2" value="4"> +1 dia</label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">O que atrasa ou bloqueia este passo com mais frequência</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: aguardar confirmação de crédito do administrativo..."></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: técnico indicado não tem disponibilidade..."></div>
+        <div class="pain-item"><input type="text" placeholder="Outro..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 3 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-title">Orçamento e Aprovação</div>
+    </div>
+    <div class="section-sub">QUALIFICAÇÃO → OBRA APROVADA</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Quem elabora o orçamento</div>
+        <input class="field-input" placeholder="Ex: gestor de obra, técnico que fez inspeção...">
+      </div>
+      <div class="field">
+        <div class="field-label">Ferramenta usada</div>
+        <input class="field-input" placeholder="Ex: sistema, Excel, Word...">
+      </div>
+      <div class="field">
+        <div class="field-label">Como é enviado ao cliente</div>
+        <input class="field-input" placeholder="Ex: email, portal, manual...">
+      </div>
+      <div class="field">
+        <div class="field-label">Como o cliente aprova</div>
+        <input class="field-input" placeholder="Ex: email, assinatura, sistema...">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Há casos onde o técnico elabora o orçamento (pós-inspeção)?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r3a"> Sim, sempre</label>
+          <label class="rating-option"><input type="radio" name="r3a"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r3a"> Nunca</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">O técnico que faz inspeção é o mesmo que executa?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r3b"> Sempre</label>
+          <label class="rating-option"><input type="radio" name="r3b"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r3b"> Raramente</label>
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Tempo médio desde envio ao cliente até aprovação</div>
+      <div class="time-row">
+        <label class="time-opt"><input type="radio" name="t3" value="1"> &lt; 1 dia</label>
+        <label class="time-opt"><input type="radio" name="t3" value="2"> 2–3 dias</label>
+        <label class="time-opt"><input type="radio" name="t3" value="3"> 1 semana</label>
+        <label class="time-opt"><input type="radio" name="t3" value="4"> +1 semana</label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">O que mais atrasa a aprovação</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: cliente não responde rapidamente..."></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: orçamento precisa de revisão interna..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 4 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-title">Planeamento e Agendamento</div>
+    </div>
+    <div class="section-sub">OBRA APROVADA → TÉCNICO AGENDADO</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Quem planeia e agenda</div>
+        <input class="field-input" placeholder="Ex: coordenador...">
+      </div>
+      <div class="field">
+        <div class="field-label">Ferramenta usada</div>
+        <input class="field-input" placeholder="Ex: Excel com blocos de 4h...">
+      </div>
+      <div class="field">
+        <div class="field-label">Com que antecedência é planeado</div>
+        <input class="field-input" placeholder="Ex: 1 semana, 1,5 semanas...">
+      </div>
+      <div class="field">
+        <div class="field-label">Como o técnico recebe a atribuição</div>
+        <input class="field-input" placeholder="Ex: WhatsApp, email, sistema, presencialmente...">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">O técnico tem contexto do serviço antes de ir?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r4a"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r4a"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r4a"> Raramente</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">O cliente é avisado antes da visita?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r4b"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r4b"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r4b"> Raramente</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-block" style="margin-top:20px">
+      <div class="auto-block-title">🔧 Verificações antes de agendar — assinala as que são feitas hoje</div>
+      <div class="auto-checks">
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Peças necessárias já encomendadas e disponíveis no armazém</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Técnico tem perfil técnico adequado para este serviço específico</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Técnico está disponível (não em férias, formação ou outro serviço)</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Acesso ao local confirmado com o cliente</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>É só diagnóstico ou inclui execução (impacto no tempo necessário)</span>
+        </label>
+        <label class="auto-check">
+          <input type="checkbox">
+          <span>Distância / rota optimizada entre visitas do mesmo dia</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <div class="field-label">Tempo médio deste passo (da aprovação ao técnico agendado)</div>
+      <div class="time-row">
+        <label class="time-opt"><input type="radio" name="t4" value="1"> &lt; 1 dia</label>
+        <label class="time-opt"><input type="radio" name="t4" value="2"> 1–2 dias</label>
+        <label class="time-opt"><input type="radio" name="t4" value="3"> 3–5 dias</label>
+        <label class="time-opt"><input type="radio" name="t4" value="4"> +1 semana</label>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Maior problema neste passo hoje</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: coordenador é o único que sabe o estado da agenda..."></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: técnico não tem visibilidade até ao dia anterior..."></div>
+        <div class="pain-item"><input type="text" placeholder="Outro..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 5 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">05</div>
+    <div>
+      <div class="section-title">Preparação e Contacto Pré-Visita</div>
+    </div>
+    <div class="section-sub">AGENDADO → TÉCNICO A CAMINHO</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">O técnico confirma a visita com o cliente?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r5a"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r5a"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r5a"> Raramente</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Se confirma, como?</div>
+        <input class="field-input" placeholder="Ex: WhatsApp, chamada, email...">
+      </div>
+      <div class="field">
+        <div class="field-label">Técnico verifica peças/ferramentas antes?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r5b"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r5b"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r5b"> Raramente</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Técnico tem acesso ao histórico da máquina?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r5c"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r5c"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r5c"> Raramente</label>
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">O que falta ao técnico com mais frequência antes de sair para a visita</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: informação sobre o estado actual da máquina..."></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: peças que não foram encomendadas a tempo..."></div>
+        <div class="pain-item"><input type="text" placeholder="Outro..."></div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">Tempo médio de preparação antes de sair</div>
+      <div class="time-row">
+        <label class="time-opt"><input type="radio" name="t5" value="1"> Não prepara</label>
+        <label class="time-opt"><input type="radio" name="t5" value="2"> &lt; 15 min</label>
+        <label class="time-opt"><input type="radio" name="t5" value="3"> 15–30 min</label>
+        <label class="time-opt"><input type="radio" name="t5" value="4"> +30 min</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 6 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">06</div>
+    <div>
+      <div class="section-title">Execução do Serviço</div>
+    </div>
+    <div class="section-sub">CHEGADA AO LOCAL → SERVIÇO CONCLUÍDO</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Como regista o início do serviço</div>
+        <input class="field-input" placeholder="Ex: start no sistema, manual, não regista...">
+      </div>
+      <div class="field">
+        <div class="field-label">Como regista o fim / pausa</div>
+        <input class="field-input" placeholder="Ex: stop no sistema, automaticamente...">
+      </div>
+      <div class="field">
+        <div class="field-label">O técnico regista o que foi feito?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r6a"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r6a"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r6a"> Raramente</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Onde regista</div>
+        <input class="field-input" placeholder="Ex: sistema, papel, não regista...">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">O que acontece quando há um imprevisto (mais tempo, peça em falta)?</div>
+        <textarea class="field-input" placeholder="Ex: contacta coordenador, decide sozinho, reagenda com cliente..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">Com que frequência o serviço não é concluído na primeira visita?</div>
+        <div class="rating-row" style="margin-top:8px">
+          <label class="rating-option green"><input type="radio" name="r6b"> Raramente</label>
+          <label class="rating-option yellow"><input type="radio" name="r6b"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r6b"> Frequente</label>
+        </div>
+        <div class="field-label" style="margin-top:12px">Causa mais comum de visita inconclusiva</div>
+        <input class="field-input" placeholder="Ex: peças em falta, tempo subestimado...">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 7 -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">07</div>
+    <div>
+      <div class="section-title">Fecho, Documentação e Notificação ao Cliente</div>
+    </div>
+    <div class="section-sub">SERVIÇO CONCLUÍDO → CICLO FECHADO</div>
+  </div>
+  <div class="card">
+    <div class="field-grid">
+      <div class="field">
+        <div class="field-label">Quem fecha o serviço no sistema</div>
+        <input class="field-input" placeholder="Ex: técnico, coordenador, gestor de obra...">
+      </div>
+      <div class="field">
+        <div class="field-label">O cliente recebe confirmação de conclusão?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r7a"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r7a"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r7a"> Raramente</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Como é comunicado ao cliente</div>
+        <input class="field-input" placeholder="Ex: email, chamada, via sistema, não é comunicado...">
+      </div>
+      <div class="field">
+        <div class="field-label">Relatório técnico é gerado?</div>
+        <div class="rating-row">
+          <label class="rating-option green"><input type="radio" name="r7b"> Sempre</label>
+          <label class="rating-option yellow"><input type="radio" name="r7b"> Às vezes</label>
+          <label class="rating-option red"><input type="radio" name="r7b"> Raramente</label>
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <div class="field-label">O que fica por registar com mais frequência no fecho</div>
+      <div class="pain-list">
+        <div class="pain-item"><input type="text" placeholder="Ex: o que foi efectivamente feito vs orçamentado..."></div>
+        <div class="pain-item"><input type="text" placeholder="Ex: tempo real gasto vs estimado..."></div>
+        <div class="pain-item"><input type="text" placeholder="Outro..."></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-card">
+  <div class="summary-title">RESUMO DO PROCESSO ACTUAL</div>
+  <div class="summary-grid">
+    <div class="summary-cell">
+      <div class="summary-cell-label">Tempo total estimado (pedido → execução)</div>
+      <input class="summary-input" placeholder="Ex: 3–5 dias úteis em média">
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Número de pessoas envolvidas no fluxo</div>
+      <input class="summary-input" placeholder="Ex: 4 pessoas (cliente, gestor, coord, técnico)">
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Número de handoffs (passa de mão em mão)</div>
+      <input class="summary-input" placeholder="Ex: 5 handoffs identificados">
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Passo com maior tempo de espera</div>
+      <input class="summary-input" placeholder="Ex: aprovação do orçamento pelo cliente">
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Passo com maior dependência de pessoa</div>
+      <input class="summary-input" placeholder="Ex: agendamento — depende do coordenador">
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Verificações hoje feitas manualmente que podem ser automatizadas</div>
+      <input class="summary-input" placeholder="Ex: crédito cliente, disponibilidade peças, perfil técnico">
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:#8a8880;text-transform:uppercase;margin-bottom:10px">Os 3 maiores problemas do processo actual</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="font-family:'Bebas Neue';font-size:22px;color:var(--accent);flex-shrink:0">1</span>
+        <input class="summary-input" placeholder="Problema mais crítico identificado">
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="font-family:'Bebas Neue';font-size:22px;color:var(--accent);flex-shrink:0">2</span>
+        <input class="summary-input" placeholder="Segundo maior problema">
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="font-family:'Bebas Neue';font-size:22px;color:var(--accent);flex-shrink:0">3</span>
+        <input class="summary-input" placeholder="Terceiro maior problema">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="action-bar">
+  <span class="action-label">Exportar / Gerir</span>
+  <button class="btn-light export" onclick="exportTXT()">⬇ Exportar TXT</button>
+  <button class="btn-light" onclick="window.print()">🖨 Imprimir / PDF</button>
+  <button class="btn-light reset" onclick="confirmReset()">↺ Limpar tudo</button>
+</div>
+
+<div class="doc-footer">
+  <div class="footer-txt">ALMOVI · MAPEAMENTO AS-IS · v1.0 · MAIO 2026</div>
+  <div class="footer-txt">Respostas guardadas automaticamente no browser</div>
+</div>
+
+<script>
+const SAVE_KEY = 'almovi-asis-v1';
+
+// ── Collect all saveable elements ──────────────────────────────────────
+function getTextFields()    { return [...document.querySelectorAll('input[type="text"], textarea, .summary-input')]; }
+function getRadioInputs()   { return [...document.querySelectorAll('input[type="radio"]')]; }
+function getCheckboxes()    { return [...document.querySelectorAll('input[type="checkbox"]')]; }
+
+// ── Save ───────────────────────────────────────────────────────────────
+function saveForm() {
+  const data = { fields: {}, radios: {}, checkboxes: {} };
+
+  getTextFields().forEach((el, i)  => { data.fields[i] = el.value; });
+
+  const radioGroups = {};
+  getRadioInputs().forEach(el => { if (el.checked) radioGroups[el.name] = el.value; });
+  data.radios = radioGroups;
+
+  getCheckboxes().forEach((el, i)  => { data.checkboxes[i] = el.checked; });
+
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  updateSaveUI('saved');
+  updateProgress();
+}
+
+// ── Load ───────────────────────────────────────────────────────────────
+function loadForm() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) return;
+  let data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+
+  getTextFields().forEach((el, i)  => { if (data.fields?.[i] !== undefined) el.value = data.fields[i]; });
+  getRadioInputs().forEach(el      => { if (data.radios?.[el.name] === el.value) el.checked = true; });
+  getCheckboxes().forEach((el, i)  => { if (data.checkboxes?.[i] !== undefined) el.checked = data.checkboxes[i]; });
+
+  updateProgress();
+  updateSaveUI('saved');
+}
+
+// ── UI indicators ──────────────────────────────────────────────────────
+function updateSaveUI(state) {
+  const dot    = document.getElementById('saveDot');
+  const status = document.getElementById('saveStatus');
+  if (state === 'saved') {
+    dot.className = 'save-dot saved';
+    const now = new Date();
+    const time = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+    status.textContent = 'Guardado às ' + time;
+  } else if (state === 'saving') {
+    dot.className = 'save-dot saving';
+    status.textContent = 'A guardar...';
+  }
+}
+
+function updateProgress() {
+  const fields   = getTextFields().filter(el => el.value.trim() !== '').length;
+  const total    = getTextFields().length;
+  const radios   = Object.keys(JSON.parse(localStorage.getItem(SAVE_KEY) || '{}').radios || {}).length;
+  const checks   = getCheckboxes().filter(el => el.checked).length;
+  const filled   = fields + radios + checks;
+  const allTotal = total + getRadioInputs().length + getCheckboxes().length;
+  const pct      = allTotal > 0 ? Math.round((filled / allTotal) * 100) : 0;
+  document.getElementById('saveProgress').textContent = `${pct}% preenchido`;
+}
+
+// ── Auto-save on any change ───────────────────────────────────────────
+let saveTimer = null;
+document.addEventListener('input',  () => { updateSaveUI('saving'); clearTimeout(saveTimer); saveTimer = setTimeout(saveForm, 600); });
+document.addEventListener('change', () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveForm, 300); });
+
+// ── Export TXT ────────────────────────────────────────────────────────
+function exportTXT() {
+  const sections = document.querySelectorAll('.section');
+  const summaryCard = document.querySelector('.summary-card');
+  let out = [];
+
+  out.push('═══════════════════════════════════════════════════════');
+  out.push('  ALMOVI — MAPEAMENTO AS-IS');
+  out.push('  Workshop Operations · ' + new Date().toLocaleDateString('pt-PT'));
+  out.push('═══════════════════════════════════════════════════════');
+  out.push('');
+
+  // Header scope inputs
+  const scopeInputs = document.querySelectorAll('.doc-scope .summary-input');
+  const scopeLabels = document.querySelectorAll('.doc-scope .scope-label');
+  scopeLabels.forEach((lbl, i) => {
+    if (scopeInputs[i] && scopeInputs[i].value.trim()) {
+      out.push('  ' + lbl.textContent.toUpperCase() + ': ' + scopeInputs[i].value.trim());
+    }
+  });
+  out.push('');
+
+  // Sections
+  sections.forEach(sec => {
+    const titleEl = sec.querySelector('.section-title');
+    const numEl   = sec.querySelector('.section-num');
+    if (titleEl) {
+      out.push('───────────────────────────────────────────────────────');
+      out.push('  ' + (numEl ? numEl.textContent + ' — ' : '') + titleEl.textContent.toUpperCase());
+      out.push('───────────────────────────────────────────────────────');
+    }
+
+    // Text fields with labels
+    const fields = sec.querySelectorAll('.field');
+    fields.forEach(f => {
+      const lbl   = f.querySelector('.field-label');
+      const inp   = f.querySelector('input[type="text"], textarea');
+      if (lbl && inp && inp.value.trim()) {
+        out.push('');
+        out.push('  ' + lbl.textContent.trim());
+        out.push('  → ' + inp.value.trim());
+      }
+    });
+
+    // Radio selections
+    const radioGroups = {};
+    sec.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+      const lbl = sec.querySelector(`label[for="${r.id}"]`) || r.closest('label') || r.closest('.field')?.querySelector('.field-label');
+      const groupLbl = sec.querySelector(`.field:has([name="${r.name}"]) .field-label`);
+      const key = r.name;
+      if (!radioGroups[key]) {
+        radioGroups[key] = { label: groupLbl?.textContent?.trim() || key, value: r.closest('label')?.textContent?.trim() || r.value };
+      }
+    });
+    Object.values(radioGroups).forEach(g => {
+      out.push('');
+      out.push('  ' + g.label);
+      out.push('  → ' + g.value);
+    });
+
+    // Time selections
+    const timeChecked = sec.querySelector('input[type="radio"]:checked');
+    // already handled above
+
+    // Checkboxes
+    const checkedBoxes = [...sec.querySelectorAll('input[type="checkbox"]:checked')];
+    if (checkedBoxes.length > 0) {
+      out.push('');
+      out.push('  VERIFICAÇÕES ASSINALADAS:');
+      checkedBoxes.forEach(cb => {
+        const lbl = cb.closest('label');
+        if (lbl) out.push('  ✓ ' + lbl.textContent.trim());
+      });
+    }
+
+    // Pain list inputs
+    const painInputs = [...sec.querySelectorAll('.pain-item input')].filter(i => i.value.trim());
+    if (painInputs.length > 0) {
+      out.push('');
+      out.push('  PROBLEMAS IDENTIFICADOS:');
+      painInputs.forEach((p, idx) => out.push('  ' + (idx+1) + '. ' + p.value.trim()));
+    }
+
+    out.push('');
+  });
+
+  // Summary
+  if (summaryCard) {
+    out.push('═══════════════════════════════════════════════════════');
+    out.push('  RESUMO CONSOLIDADO');
+    out.push('═══════════════════════════════════════════════════════');
+    out.push('');
+
+    const cells = summaryCard.querySelectorAll('.summary-cell');
+    cells.forEach(cell => {
+      const lbl = cell.querySelector('.summary-cell-label');
+      const inp = cell.querySelector('.summary-input');
+      if (lbl && inp && inp.value.trim()) {
+        out.push('  ' + lbl.textContent.trim().toUpperCase());
+        out.push('  → ' + inp.value.trim());
+        out.push('');
+      }
+    });
+
+    // Top 3 problems
+    const problemInputs = [...summaryCard.querySelectorAll('input.summary-input')].slice(-3);
+    const filled3 = problemInputs.filter(i => i.value.trim());
+    if (filled3.length > 0) {
+      out.push('  TOP 3 PROBLEMAS:');
+      filled3.forEach((p, i) => out.push('  ' + (i+1) + '. ' + p.value.trim()));
+    }
+  }
+
+  out.push('');
+  out.push('═══════════════════════════════════════════════════════');
+  out.push('  Exportado em ' + new Date().toLocaleString('pt-PT'));
+  out.push('═══════════════════════════════════════════════════════');
+
+  const blob = new Blob([out.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'almovi-asis-' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────
+function confirmReset() {
+  if (confirm('Tens a certeza que queres apagar todas as respostas? Esta acção não pode ser desfeita.')) {
+    localStorage.removeItem(SAVE_KEY);
+    getTextFields().forEach(el  => { el.value = ''; });
+    getRadioInputs().forEach(el => { el.checked = false; });
+    getCheckboxes().forEach(el  => { el.checked = false; });
+    updateSaveUI('saved');
+    updateProgress();
+    document.getElementById('saveStatus').textContent = 'Tudo limpo';
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', loadForm);
+</script>
+
+</body>
+</html>
